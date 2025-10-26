@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sha — For You 💌</title>
+<style>
+  body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background: radial-gradient(circle at 20% 20%, #0a0f2c 0%, #020614 100%);
+    overflow-x:hidden;
+    color:#fff;
+  }
+
+  /* Stars background */
+  .star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;opacity:.6;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+
+  .container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:40px 10px;
+    position:relative;
+  }
+
+  h1{color:#bfefff;text-shadow:0 0 10px rgba(255,255,255,0.2);}
+  p.subtitle{color:#a9e1ff;margin-top:4px;}
+
+  /* Envelope */
+  .envelope{
+    position:relative;
+    width:420px;
+    height:600px;
+    background:linear-gradient(180deg,#fff0f8,#fff);
+    border-radius:12px;
+    box-shadow:0 0 40px rgba(0,0,0,0.3);
+    overflow:hidden;
+    margin-top:30px;
+    transition:all 0.4s ease;
+  }
+
+  .flap{
+    position:absolute;
+    width:100%;
+    height:45%;
+    top:0;
+    left:0;
+    background:linear-gradient(180deg,#ffb6d9,#ffc3e1);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:transform 1s ease;
+    z-index:3;
+  }
+
+  .envelope.open .flap{
+    transform:rotateX(180deg);
+  }
+
+  .heart{
+    position:absolute;
+    top:40%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:40px;
+    background:#ff8da6;
+    padding:10px 16px;
+    border-radius:14px;
+    cursor:pointer;
+    z-index:4;
+    box-shadow:0 0 20px rgba(255,160,200,0.5);
+    transition:0.3s;
+  }
+  .envelope.open .heart{opacity:0;pointer-events:none;}
+
+  .letter{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:90%;
+    padding:20px;
+    background:#fffefc;
+    border-radius:10px 10px 0 0;
+    overflow-y:auto;
+    transform:translateY(110%);
+    transition:transform 1s ease;
+    color:#08202a;
+    z-index:2;
+  }
+
+  .envelope.open .letter{
+    transform:translateY(0);
+  }
+
+  .letter::-webkit-scrollbar{width:8px;}
+  .letter::-webkit-scrollbar-thumb{background:#ffd6ec;border-radius:6px;}
+
+  /* Floating emojis */
+  .emoji{
+    position:absolute;
+    font-size:36px;
+    opacity:.9;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+  }
+
+  /* Floating GIFs repositioned around */
+  .floating-gif{
+    position:absolute;
+    width:90px;
+    mix-blend-mode:screen;
+    opacity:0.9;
+    animation:drift 10s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+  }
+  .gif1{left:5%;top:20%;}
+  .gif2{right:5%;top:25%;}
+  .gif3{left:10%;bottom:10%;}
+  .gif4{right:12%;bottom:12%;}
+
+  /* Nyan cat roaming */
+  .nyan{
+    position:fixed;
+    top:20%;
+    left:-150px;
+    z-index:1;
+    animation:nyanmove 25s linear infinite;
+  }
+  .nyan img{width:120px;mix-blend-mode:screen;}
+  @keyframes nyanmove{
+    0%{left:-200px;}
+    100%{left:110%;}
+  }
+
+  /* Floating music button */
+  .music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    font-size:28px;
+    background:#ffb6d9;
+    color:white;
+    padding:10px 12px;
+    border-radius:50%;
+    box-shadow:0 0 15px rgba(255,150,200,0.6);
+    cursor:pointer;
+    transition:0.3s;
+    z-index:10;
+  }
+  .music-btn:hover{transform:scale(1.1);}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .envelope{
+      width:90%;
+      height:500px;
+    }
+    .heart{font-size:32px;}
+    .floating-gif{width:70px;}
+    .nyan img{width:90px;}
+  }
+
+  @media(max-width:480px){
+    .envelope{
+      width:92%;
+      height:480px;
+    }
+    .heart{font-size:28px;}
+    .letter{font-size:14px;padding:15px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<script>
+for(let i=0;i<60;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="container">
+  <h1>Sha 🩵</h1>
+  <p class="subtitle">Click the heart to open this letter 💌</p>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="heart" id="heart">💗</div>
+
+    <div class="letter" id="letter">
+<p>Hiiii, Sha 😌🩵
+
+this for you.. super duper advance happy birthday 🎂🩵 I know layu pa kaayu, pero okay rana 😆
+
+bitaw 😆..
+
+When I met you Sha.. nag testimony man ka ato nga time... And I was like "cutie niya oi".. and then.. kadto pud sa cafeteria, aadto jud ko na mesmerized nimo 😭.. like you were glowing jud ato.. then, i was planning nga mag pa picture lagi unta ko nimo 😭 HAHAHA.. and Akong plano nga sa last night nalang, Kay kung dili ka musugut, aw  diritso na uli, so Dili ra kaayu ulaw 😆 HAHAHAHAHAHAHAHAHAH samoka 😆.. so mao to.. mission failed 😆.. imbis naka tigum nakug courage ato 😭.. so mao to.. nanguli nalang 😆.. then nag myday dayun ka ato, tong padong namo uli.. plano nasad kung mo chat bako or di 😭.. wasad ko katuo jud nga, ma overcome to nako Akong fear 😭.. so mao to, ming chat ko.. ming reply dayun ka.. at Sunday 7:55 pm..before nako gi open ang cp.. ako pa gi lingaw² Ako self HAHAHAHAHAHA 😆 butang cellphone oi 😆.. pag open Nako, ga react na ug ❤️😭 wako kasabot sa gibati nako ato nga time jud 😆.. and mao nato Ako chance na Maka ila ko nimo 🥹🩵.. The more we talked, the more I got to know you… the more I fell for you.
+
+The days we spent together, even it just through a screen.. Always made my days full 🩵
+
+When I courted you, I know it was too soon 😔 And honestly, I already knew the answer at that time… but I still took the risk, because life made me realize.. Life is too short to not to try.
+
+Bitaw Sha, I don't know kung unsa imong ma feel while reading this.. basin cringe or Oa 😭..
+
+I just hope God will always guide you in every step of your journey 🩵
+
+And if it’s not me, or like.. if it’s not God’s will.. I hope you will find the right person, that who will love you the way you deserve 🩵
+
+But if God allows it… if it’s really part of His plan… i would love to know you more, not just through a screen, but in person.
+
+I know it’s not that easy to get to know you personally 😔, Kay syempre.. I still need to work hard for that… I need money for travel.. Mindanao to Bohol, layu² jud siya 😭 But it’s okay, because if it’s God’s will, distance won’t stop me. Someday, I’ll make it happen.. I will work hard, I will save, and I’ll do my best para magkita ta balik 🥹🩵
+
+Sha 😌🩵
+Gusto lang ko magpasalamat nimo, for everything.. sa smiles 🥹, the time, mga small moments we shared.. You made my life more colorful 🩵
+
+You inspired me to do better, to be braver, and to be more patient. And I really appreciate that, Sha 🩵
+
+Thank you for being you, kind, humble, funny, and just naturally amazing 😌🩵
+
+Whatever happens, always remember nga naay kanunay naga cheer nimo, naga pray, ug naga support nimo (with or without me 🩵) and kanunay naga pasalamatan ni Lord nga naka ila tika 🩵
+
+Ayaw lang ka pressure, Sha 😭🩵.. you don't have to reciprocate this gift 🩵 I just really wanted to do this for you 🩵
+
+Take care always, Sha 😌🩵
+</p>
+    </div>
+  </div>
+
+  <!-- Floating emojis -->
+  <div class="emoji" style="left:10%;top:12%;">🌷</div>
+  <div class="emoji" style="right:15%;top:18%;">🧸</div>
+  <div class="emoji" style="left:20%;bottom:14%;">🌹</div>
+  <div class="emoji" style="right:10%;bottom:18%;">🍦</div>
+
+  <!-- Floating gifs -->
+  <img src="icecream.gif" class="floating-gif gif1" alt="">
+  <img src="hehe.gif" class="floating-gif gif2" alt="">
+  <img src="cute.gif" class="floating-gif gif3" alt="">
+  <img src="pic.gif" class="floating-gif gif4" alt="">
+
+  <!-- Nyan cat -->
+  <div class="nyan"><img src="nyancat.gif" alt="nyan"></div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgm" loop autoplay>
+  <source src="buko.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" id="musicBtn">🎵</div>
+
+<script>
+document.getElementById("heart").onclick=()=>{
+  document.getElementById("envelope").classList.toggle("open");
+};
+
+// Music control
+const music=document.getElementById("bgm");
+const btn=document.getElementById("musicBtn");
+music.volume=0.5;
+let playing=true;
+btn.onclick=()=>{
+  if(playing){music.pause();btn.textContent="🔇";}
+  else{music.play();btn.textContent="🎵";}
+  playing=!playing;
+};
+</script>
+</body>
+</html>
